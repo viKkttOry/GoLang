@@ -263,11 +263,14 @@ func main() {
 		for j := 0; j < len(shops); j++ {
 			fmt.Printf("Введите продажи для дня %d и магазина %d: ", days[i], shops[j])
 			fmt.Scan(&sales[i][j])
-			total[days[i]] += sales[i][j]
+			total[shops[i]] += sales[i][j]
 		}
 	}
 
-	fmt.Println("Общие продажи по дням:", total)
+	fmt.Println("Общие продажи по магазинам:", total)
+	for _, shop := range shops {
+		fmt.Printf("Магазин %d: %d", shop, total[shop])
+	}
 
 	var gg string
 	fmt.Scanln(&gg)
